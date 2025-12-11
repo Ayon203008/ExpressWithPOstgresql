@@ -4,6 +4,7 @@ import config from "./config";
 import initDB, { pool } from "./config/db";
 import logger from "./middleware/logger";
 import { userRoutes } from "./modules/user/user.routes";
+import { authRoutes } from "./modules/auth/auth.routes";
 
 const app = express();
 const port = config.port
@@ -21,6 +22,13 @@ app.get("/",logger, (req: Request, res: Response) => {
 
 // get all users
 app.use("/users",userRoutes)
+
+
+// authintication system
+
+app.use("/auth",authRoutes)
+
+
 
 
 
